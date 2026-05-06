@@ -1,0 +1,31 @@
+// sidebar
+$menuText:#ece6e6;
+$menuActiveText:#fff;
+$subMenuActiveText:#fff; //https://github.com/ElemeFE/element/issues/12951
+
+$menuBg:#344663;
+$menuHover:#4f606f;
+$navBar :#344663;
+$subMenuBg:#344663;
+$subMenuHover:#4f606f;
+$btnAccredit: #74B162;
+$btnDelete: #E46A6A;
+$sideBarWidth: 175px;
+$transitMenuText:#5fa2dd;
+// the :export directive is the magic sauce for webpack
+// https://www.bluematador.com/blog/how-to-share-variables-between-js-and-sass
+:export {
+  menuText: $menuText;
+  menuActiveText: $menuActiveText;
+  subMenuActiveText: $subMenuActiveText;
+  menuBg: $menuBg;
+  menuHover: $menuHover;
+  subMenuBg: $subMenuBg;
+  subMenuHover: $subMenuHover;
+  sideBarWidth: $sideBarWidth;
+  navBar: $navBar;
+  btnAccredit:$btnAccredit;
+  btnDelete:$btnDelete;
+  transitMenuText:$transitMenuText;
+  transitActiveMenuText:$transitMenuText
+}

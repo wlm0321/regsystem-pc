@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <script src="./js/axios.js"></script>
+  <script src="./js/qs.js"></script>
+  <title>中天实名制APP</title>
+  <script>
+    ! function (n) {
+      var e = n.document,
+        t = e.documentElement,
+        i = 720,
+        d = i / 100,
+        o = "orientationchange" in n ? "orientationchange" : "resize",
+        a = function () {
+          var n = t.clientWidth || 320;
+          n > 720 && (n = 720);
+          t.style.fontSize = n / d + "px"
+        };
+      e.addEventListener && (n.addEventListener(o, a, !1), e.addEventListener("DOMContentLoaded", a, !1))
+    }(window)
+
+  </script>
+  <style>
+    body {
+      background: #EFEFEF;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="containt-box">
+    <div class="logo">
+      <img src="./logo.png">
+    </div>
+    <div class="app-name">
+      中天实名制APP
+    </div>
+    <div class="download-btn">
+      <span id="downloadBtn">
+        下载中天实名制APP
+      </span>
+    </div>
+
+    <div class="phone">
+      <img src="./phone.png">
+    </div>
+    <div id="top-open" class="model-box">
+      <i></i>
+      <p>
+        请在<em>"自带浏览器"</em>中打开
+      </p>
+    </div>
+  </div>
+</body>
+
+<script type="module">
+  import { downloadIndex, appSource } from './js/downloadIndex.js'
+  window.onload = function () {
+    var domain = document.domain
+    var btn = document.getElementById('btn')
+    var img = document.getElementById('downloadImg')
+    var ua = navigator.userAgent.toLowerCase()
+    if (ua.match(/MicroMessenger/i) == 'micromessenger') {
+      document.getElementById('top-open').style.display = 'block'
+    }
+    document.getElementById('downloadBtn').onclick = download
+    async function download() {
+      const clientType = appSource() === 'andriod' ? 102 : 101
+      let postData = {
+        appType: 102,
+        clientType: clientType
+      }
+      let data = await downloadIndex(postData)
+      if (data.code === 20000) {
+        if (/iphone|ipad|ipod/.test(ua)) {
+          location.href = data.data.value
+        } else if (/android/.test(ua)) {
+          location.href = data.data.value
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    /* overflow-x: hidden; */
+    text-align: center;
+
+    font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
+  }
+
+  html {
+    line-height: 1rem;
+  }
+
+  .download-btn {
+    /* display: block; */
+  }
+
+  .download-btn span {
+    height: .8rem;
+    width: 3rem;
+    line-height: .8rem;
+    background: #5590e6;
+    color: #fff;
+    font-style: normal;
+    text-decoration: none;
+    font-size: 0.30rem;
+    display: inline-block;
+    border-radius: 4px;
+    margin-top: .8rem;
+  }
+
+  .phone {
+    margin-top: 1rem;
+  }
+
+  .phone img {
+    width: 5.01rem;
+    height: 6.54rem;
+  }
+
+  .download-btn i {
+    margin-right: .2rem;
+    display: inline-block !important;
+    width: .31rem;
+    height: .31rem;
+    vertical-align: middle;
+  }
+
+  .model-box {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, .5);
+  }
+
+  .model-box i {
+    position: absolute;
+    top: .15rem;
+    right: .49rem;
+    width: 1.7rem;
+    height: 1.45rem;
+    background: url("./tip.png");
+    background-size: 100% 100%;
+  }
+
+  .model-box p {
+    margin-top: 1.89rem;
+    color: #fff;
+    font-size: .3rem;
+    text-align: center;
+  }
+
+  .model-box p em {
+    padding: 0 .1rem;
+    font-style: normal;
+    font-size: .4rem;
+  }
+
+  .logo {
+    text-align: center;
+    padding-top: .88rem;
+  }
+
+  .app-name {
+    font-size: .32rem;
+    text-align: center;
+    margin-top: .3rem;
+    color: #525A62;
+  }
+
+  .logo img {
+    height: 1.6rem;
+    width: 1.6rem;
+  }
+</style>
+
+</html>
